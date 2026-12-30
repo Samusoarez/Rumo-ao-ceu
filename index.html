@@ -22,6 +22,8 @@ svg.i{width:1.35em;height:1.35em;vertical-align:-.3em;fill:none;stroke:currentCo
 .barra{height:4px;border-radius:9px;background:var(--line);overflow:hidden}.barra i{display:block;height:100%;border-radius:9px;background:var(--ink);transition:width .5s}
 .col{width:100%;max-width:960px;margin:0 auto;padding:20px 20px 48px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mf{position:relative;display:block;aspect-ratio:600/680}.mf img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.mf .g{filter:grayscale(1) contrast(.42) brightness(1.5)}.mf .c{clip-path:inset(var(--c) 0 0 0)}.mf.sobe .c{transition:clip-path 1.6s cubic-bezier(.2,.7,.2,1)}.mf.sombra .g{filter:brightness(0) opacity(.16)}:root[data-theme=dark] .mf.sombra .g{filter:brightness(0) invert(1) opacity(.2)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mf.sombra .g{filter:brightness(0) invert(1) opacity(.2)}}
+.ra{font-style:normal;font-size:13px;font-weight:600;line-height:1.3;color:var(--sub)}.ra.raro{color:light-dark(#1f74dc,#7ab8ff)}.ra.epico{color:light-dark(#7a35c0,#c79bff)}.ra.unico{color:light-dark(#8f6100,#ffd05a)}
 </style></head><body>
 <style>
 #topo{display:flex;align-items:center;gap:14px;padding:calc(6px + env(safe-area-inset-top,0px)) 20px 6px;z-index:3}
@@ -37,19 +39,19 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
 <style>
 #cab{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 20px 14px;max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
 #cab h2{font-size:24px}#cab .barra{grid-column:1/-1}#cab button{color:var(--sub);font-weight:500}
-#gloria{display:grid;justify-items:center;padding-top:14px}#gloria button{padding:0}#gloria img{height:210px;display:block}#gloria p{color:var(--sub)}
+#gloria{display:grid;justify-items:center;padding-top:14px}#gloria button{padding:0}#gloria .mf{height:230px}#gloria p{color:var(--sub)}
 #sub{position:relative;max-width:420px;margin:0 auto}#sub>svg{position:absolute;inset:0;width:100%;height:100%}
 .no{position:absolute;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;padding:0;display:grid;place-items:center;font-size:18px;font-weight:600;background:var(--bg);color:var(--sub);box-shadow:inset 0 0 0 1.5px var(--line)}
 .no.ok{background:var(--ink);color:var(--bg);box-shadow:none}.no.vez{background:var(--azul);color:light-dark(#fff,#0a1a30);box-shadow:0 0 0 6px color-mix(in srgb,var(--azul) 18%,var(--bg))}
 .rot{position:absolute;transform:translateY(-50%);width:min(170px,calc(50% - 50px));font-size:14px;line-height:1.3;color:var(--sub)}.rot b{display:block;color:var(--ink);font-size:16px;font-weight:600}
 </style>
 <section id="trilha" hidden><div id="cab"><h2 id="tNome"></h2><button id="trocar" data-t="trocar">Trocar plano</button><div class="barra"><i id="tBar"></i></div></div>
-<div id="gloria"><button id="tFig" aria-label="Ver miniatura"><img alt="" id="tImg"></button><p id="tMsg"></p></div><div id="sub"></div></section>
+<div id="gloria"><button id="tFig" aria-label="Ver figurinha"></button><p id="tMsg"></p></div><div id="sub"></div></section>
 <style>
 #lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:4px 36px;margin-top:16px}
 #lista h3.gr{grid-column:1/-1;font-size:20px;font-weight:700;color:var(--ink);margin:26px 0 2px}
 .pl{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
-.pl img{width:84px;height:92px;object-fit:contain;background:var(--sup);border-radius:14px}.pl.on img{box-shadow:0 0 0 2px var(--azul)}.pl h3{font-size:17px;margin-bottom:3px}.pl p{font-size:15px;line-height:1.35;color:var(--sub)}.pl .barra{margin:10px 0 5px}.pl small{font-size:13px;color:var(--sub)}
+.pl .mf{width:84px;background:var(--sup);border-radius:14px;overflow:hidden}.pl.on .mf{box-shadow:0 0 0 2px var(--azul)}.pl h3{font-size:17px;margin-bottom:3px}.pl p{font-size:15px;line-height:1.35;color:var(--sub)}.pl .barra{margin:10px 0 5px}.pl small{font-size:13px;color:var(--sub)}
 .tit{font-size:30px}.lead{color:var(--sub);margin-top:6px;max-width:56ch}
 </style>
 <section id="planos" class="col" hidden><h2 class="tit" data-t="escolha">Escolha seu plano</h2><p class="lead" data-t="varios">Pode fazer mais de um. O progresso de cada um fica guardado.</p><div id="lista"></div></section>
@@ -57,7 +59,7 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
 #versiculo{max-width:480px}#versiculo>div{display:grid;gap:16px}#vTit{font-size:30px}
 #quadro{width:100%;border-radius:18px;display:block;background:var(--sup);aspect-ratio:5/4;object-fit:cover;object-position:50% 27%}
 .lin{display:flex;gap:10px}.lin .bt{flex:1;padding-inline:12px}
-#atalhos{display:grid;grid-template-columns:1fr 1fr;gap:10px}#atalhos button{position:relative;display:grid;align-content:space-between;gap:12px;text-align:left;min-height:112px;padding:14px;background:var(--sup);border-radius:18px;overflow:hidden}#atalhos small{display:block;color:var(--sub);font-size:14px;line-height:1.3}#atalhos b{display:block;font-size:17px;font-weight:600;line-height:1.2;margin-top:2px}#atalhos>button>svg{width:28px;height:28px}#cont img{height:44px;width:39px;object-fit:contain;margin:-6px 0 -4px -4px}#livre{background:var(--ink)!important;color:var(--bg)}#livre small{color:inherit;opacity:.72}
+#atalhos{display:grid;grid-template-columns:1fr 1fr;gap:10px}#atalhos button{position:relative;display:grid;align-content:space-between;gap:12px;text-align:left;min-height:112px;padding:14px;background:var(--sup);border-radius:18px;overflow:hidden}#atalhos small{display:block;color:var(--sub);font-size:14px;line-height:1.3}#atalhos b{display:block;font-size:17px;font-weight:600;line-height:1.2;margin-top:2px}#atalhos>button>svg{width:28px;height:28px}#cont .mf{width:44px;margin:-8px 0 -6px -4px}#livre{background:var(--ink)!important;color:var(--bg)}#livre small{color:inherit;opacity:.72}
 #vDias{display:flex;justify-content:space-between;gap:2px;overflow-x:auto}#vDias button{flex:1;min-width:44px;border-radius:14px;padding:6px 0;font-size:13px;line-height:1.25;color:var(--sub)}#vDias b{display:block;font-size:17px;font-weight:600;color:var(--ink)}#vDias [aria-pressed=true]{background:var(--ink);color:var(--bg)}#vDias [aria-pressed=true] b{color:var(--bg)}
 #vMsg{font-size:14px;margin:0;text-align:center;max-width:none}
 </style>
@@ -72,8 +74,9 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
 </style>
 <section id="biblia" class="col" hidden><div id="bLista"><h2 class="tit" data-t="biblia">Bíblia</h2><p class="lead" id="bTot"></p><input id="busca" type="search" autocomplete="off" enterkeyhint="go"><div id="seg"><button id="sAT"></button><button id="sNT"></button></div><div id="livros"></div></div><div id="bCaps" hidden><button id="volta"><svg class="i" aria-hidden="true"><use href="#i-vai"/></svg><span data-t="livrosT"></span></button><h2 class="tit" id="bNome"></h2><p class="lead" id="bLidos"></p><div id="nums"></div></div></section>
 <style>
-#est{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:20px 14px;margin:20px 0 28px}
-#est button{padding:0;text-align:left}#est .n{display:block;background:var(--sup);border-radius:18px;margin-bottom:8px}#est img{width:100%;aspect-ratio:300/320;object-fit:contain;display:block}#est b{display:block;font-weight:600;line-height:1.3}#est small{color:var(--sub);font-size:14px}
+#est{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,150px),1fr));gap:18px 12px;margin:20px 0 28px}
+#est h3{grid-column:1/-1;font-size:20px;margin:14px 0 -4px}#est button{padding:0;text-align:left;display:grid;align-content:start}#est .n{display:block;background:var(--sup);border-radius:16px;margin-bottom:7px}#est .n.raro{background:light-dark(#dcebff,#1b3155)}#est .n.epico{background:light-dark(#e9ddfb,#33225a)}#est .n.comum{background:light-dark(#e2f1dc,#223a24)}#est b{font-weight:600;font-size:15px;line-height:1.25}#est small{color:var(--sub);font-size:13px}
+#est .rei{grid-column:1/-1;grid-template-columns:minmax(110px,190px) 1fr;gap:14px;align-items:center;align-content:center;background:var(--sup);border-radius:20px;padding:10px 18px 10px 10px}#est .rei.g{background:light-dark(#fdf0c4,#4a3a10)}.rei>span:last-child{display:grid;gap:5px}#est .rei b{font-size:26px;font-weight:700}#est .rei small{font-size:15px;line-height:1.35}.rei .barra{margin-top:5px;background:var(--line)}
 #demo{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;color:var(--sub);font-size:15px}#demo input{width:22px;height:22px;accent-color:#1f74dc;flex:none}.fino{font-size:14px;color:var(--sub);margin-top:12px}
 </style>
 <section id="colecao" class="col" hidden><h2 class="tit" id="cTit"></h2><p class="lead" data-t="pinta">Cada capítulo pinta um pedaço da miniatura. Plano concluído, ela é sua.</p><div id="est"></div>
@@ -90,8 +93,9 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
 #lv{font:400 var(--fs,19px)/1.8 Lora,Georgia,serif;margin:22px 0}#lv p{display:inline}#lv sup{font:500 .62em Figtree,sans-serif;color:var(--sub);margin:0 4px 0 2px;vertical-align:.45em;line-height:0}
 #lfim{padding:10px 20px calc(14px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center}#lfim .bt{width:100%;max-width:572px}
 #fest,#mini{align-items:center;justify-content:center;text-align:center;padding:18px;overflow:auto}
-.caixa3{width:min(100%,420px);flex:1 1 200px;min-height:190px;max-height:440px}.visor{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.caixa3{width:min(100%,420px);flex:1 1 200px;min-height:190px;max-height:440px}
 .folha{width:min(100%,400px);display:grid;gap:14px;z-index:1;padding:8px 6px}.folha h2{font-size:28px}.folha p{color:var(--sub)}
+#mq{font-size:14px;line-height:1.4;max-height:8.4em;overflow-y:auto}.caixa3>.mf{height:100%;max-width:100%;margin:auto}#fo{display:flex;gap:10px;overflow-x:auto;justify-content:safe center}#fo>span{flex:0 0 76px}#fo .mf{background:var(--sup);border-radius:12px}#fo small{display:block;font-size:13px;line-height:1.2;color:var(--sub);margin-top:4px}
 .gan{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-weight:600}
 #sem{display:flex;justify-content:center;gap:8px;margin-bottom:6px}#sem i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sup);color:var(--sub);font-size:13px;font-weight:600}#sem i.s{background:var(--ink);color:var(--bg)}
 #lnav{width:100%;max-width:572px;display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;gap:8px;align-items:center}#lnav .bt{padding-inline:10px}#lmsg{font-size:14px;font-weight:600;text-align:center}
@@ -100,9 +104,9 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
 #cartao{width:min(100%,320px);max-height:58vh;object-fit:contain;border-radius:18px;margin:auto}
 </style>
 <div class="tela" id="leitor" role="dialog" aria-modal="true" aria-label="Leitura" hidden><div id="lt"><button id="lx" aria-label="Fechar leitura"><svg class="i"><use href="#i-x"/></svg></button><div id="lp"><button id="lr"></button><span id="lver"></span></div><button id="lme" aria-label="Diminuir letra">A−</button><button id="lma" aria-label="Aumentar letra">A+</button></div><div class="barra"><i id="lb" style="transition:none"></i></div><div id="lc" tabindex="0"><article><h2 id="lh"></h2><p class="lead" id="ls"></p><div id="lv"></div></article></div><div id="lfim"><button class="bt" id="lok" disabled>Leia até o fim pra concluir</button><div id="lnav" hidden><button class="bt leve" id="la"></button><p id="lmsg" role="status"></p><button class="bt" id="lp2"></button></div></div></div>
-<div class="tela" id="fest" role="dialog" aria-modal="true" aria-label="Recompensa" hidden><div class="caixa3" id="f3"></div><div class="folha"><h2 id="fh"></h2><p id="fp"></p><div class="gan" id="fg"></div><div id="sem"></div><button class="bt" id="fs" data-t="compMini">Compartilhar miniatura</button><button class="bt" id="fc" data-t="continuar">Continuar</button></div></div>
-<div class="tela" id="mini" role="dialog" aria-modal="true" aria-label="Miniatura" hidden><button class="x" id="mx" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button><div class="caixa3" id="m3"></div><div class="folha"><h2 id="mh"></h2><p id="mp"></p><div class="barra"><i id="mb"></i></div><button class="bt" id="ms" data-t="compMini">Compartilhar miniatura</button><button class="bt leve" id="mi" data-t="irTrilha">Ir pra trilha</button></div></div>
-<div class="tela" id="comp" role="dialog" aria-modal="true" aria-label="Compartilhar" hidden><div class="folha"><img id="cartao" alt="Cartão da miniatura"><button class="bt" id="cs" data-t="baixar">Baixar imagem</button><p id="cm" style="text-align:center">Ou segure o dedo na imagem pra salvar e mandar no WhatsApp.</p><button class="bt leve" id="cx" data-t="fechar">Fechar</button></div></div>
+<div class="tela" id="fest" role="dialog" aria-modal="true" aria-label="Recompensa" hidden><div class="caixa3" id="f3"></div><div class="folha"><h2 id="fh"></h2><p id="fp"></p><div id="fo"></div><div class="gan" id="fg"></div><div id="sem"></div><button class="bt" id="fs" data-t="compMini">Compartilhar figurinha</button><button class="bt" id="fc" data-t="continuar">Continuar</button></div></div>
+<div class="tela" id="mini" role="dialog" aria-modal="true" aria-label="Figurinha" hidden><button class="x" id="mx" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button><div class="caixa3" id="m3"></div><div class="folha"><div><span id="mr"></span><h2 id="mh"></h2></div><p id="mp"></p><div class="barra"><i id="mb"></i></div><p id="mq"></p><button class="bt" id="ms" data-t="compMini">Compartilhar figurinha</button><button class="bt leve" id="mi" data-t="irTrilha">Ir pra trilha</button></div></div>
+<div class="tela" id="comp" role="dialog" aria-modal="true" aria-label="Compartilhar" hidden><div class="folha"><img id="cartao" alt="Cartão da figurinha"><button class="bt" id="cs" data-t="baixar">Baixar imagem</button><p id="cm" style="text-align:center">Ou segure o dedo na imagem pra salvar e mandar no WhatsApp.</p><button class="bt leve" id="cx" data-t="fechar">Fechar</button></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-fogo" viewBox="0 0 24 24"><path d="M12 3c.5 4 5.500 5.500 5.500 11a5.500 5.500 0 0 1-11 0c0-2 .9-3.400 2-4.500.3 1.300 1 2 1.800 2.300C10 8.500 10.500 5 12 3z"/></symbol>
 <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900-4.300-4.100 5.900-.8z"/></symbol>
@@ -115,5 +119,5 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
 <symbol id="i-versiculo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></symbol>
 <symbol id="i-colecao" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H4c0 3 1 4.500 3.300 5M17 5.500h3c0 3-1 4.500-3.300 5M12 14v5M8.500 20h7"/></symbol>
 </defs></svg>
-<script src="dados.js"></script><script src="three.min.js"></script><script src="figuras.js"></script><script src="cena.js"></script><script src="app.js"></script>
+<script src="dados.js"></script><script src="personagens.js"></script><script src="cena.js"></script><script src="app.js"></script>
 </body></html>
